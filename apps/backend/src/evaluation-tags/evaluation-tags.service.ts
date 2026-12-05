@@ -19,6 +19,7 @@ export class EvaluationTagsService {
       include: [
         {
           model: Evaluation,
+          attributes: {exclude: ['data']},
           include: [
             {
               model: Group,
@@ -39,6 +40,7 @@ export class EvaluationTagsService {
       include: [
         {
           model: Evaluation,
+          attributes: {exclude: ['data']},
           include: [
             {
               model: Group,
@@ -65,6 +67,7 @@ export class EvaluationTagsService {
       include: [
         {
           model: Evaluation,
+          attributes: {exclude: ['data']},
           include: [
             {
               model: Group,
