@@ -128,6 +128,19 @@ describe('EvaluationTagsService', () => {
       foundEvaluationTags = await evaluationTagsService.findAll();
       expect(foundEvaluationTags.length).toBeGreaterThan(1);
     });
+
+    it('should load the parent evaluation without its data', async () => {
+      const evaluationTag = await evaluationTagsService.create(
+        evaluation.id,
+        CREATE_EVALUATION_TAG_DTO
+      );
+      const [foundEvaluationTag] = await evaluationTagsService.findAll();
+      expect(foundEvaluationTag.evaluation.id).toEqual(evaluation.id);
+      expect(foundEvaluationTag.evaluation.data).toBeUndefined();
+      const foundById = await evaluationTagsService.findById(evaluationTag.id);
+      expect(foundById.evaluation.userId).toEqual(evaluation.userId);
+      expect(foundById.evaluation.data).toBeUndefined();
+    });
   });
 
   describe('Remove', () => {
