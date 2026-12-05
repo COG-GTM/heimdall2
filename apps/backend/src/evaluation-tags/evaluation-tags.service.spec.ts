@@ -154,6 +154,8 @@ describe('EvaluationTagsService', () => {
         evaluationTag.id
       );
       expect(removedEvaluationTag.value).toEqual(evaluationTag.value);
+      expect(removedEvaluationTag.evaluation.id).toEqual(evaluation.id);
+      expect(removedEvaluationTag.evaluation.data).toBeUndefined();
       const foundEvaluationTag = await EvaluationTag.findByPk<EvaluationTag>(
         evaluationTag.id
       );
